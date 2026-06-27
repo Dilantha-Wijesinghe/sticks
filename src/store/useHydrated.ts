@@ -26,7 +26,13 @@ export function useHydrated(): boolean {
     const unsub = p.onFinishHydration(() => setHydrated(true));
     void p.rehydrate();
     if (p.hasHydrated()) setHydrated(true);
-    return unsub;
+    // If rehydration errors silently (e.g. storage throws), onFinishHydration
+    // never fires in Zustand v5. This timer ensures we never stay on the Splash.
+    const timer = setTimeout(() => setHydrated(true), 150);
+    return () => {
+      unsub();
+      clearTimeout(timer);
+    };
   }, []);
 
   return hydrated;

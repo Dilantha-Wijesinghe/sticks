@@ -2,13 +2,13 @@ import { PixelArt } from "@/components/visuals/PixelArt";
 
 // A lit cigarette with a curl of smoke — the Sticks mark.
 const LOGO_GRID = [
-  "          s   ",
-  "         s    ",
-  "          s   ",
+  "  s            ",
+  " s             ",
+  "  s            ",
   "  E WWWWWWWFF  ",
   "  E WWWWWWWFF  ",
   "  E WWWWWWWFF  ",
-  "              ",
+  "               ",
 ];
 
 const PALETTE = {

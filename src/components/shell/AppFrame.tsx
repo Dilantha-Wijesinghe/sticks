@@ -50,10 +50,10 @@ function AppHeader() {
   const setSettings = useStore((s) => s.setSettings);
 
   return (
-    <header className="sticky top-0 z-20 bg-surface/95 backdrop-blur border-b-[3px] border-ink">
+    <header className="sticky top-0 z-20 bg-hairline backdrop-blur border-b-[3px] border-ink">
       <div className="max-w-md mx-auto flex items-center gap-2.5 px-4 py-2.5">
         <div className="anim-float">
-          <Logo pixel={3} />
+          <Logo pixel={4} />
         </div>
         <span className="font-pixel text-lg uppercase tracking-widest flex-1">
           Sticks

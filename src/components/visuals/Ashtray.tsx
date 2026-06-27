@@ -7,6 +7,8 @@ import { SmokePuff } from "./SmokePuff";
 import { timeLabel } from "@/lib/date";
 
 const MAX_VISIBLE = 48;
+const COLS = 8;
+const ROWS = 6; // 8×6 = 48 = MAX_VISIBLE
 
 interface Placed {
   log: LogEntry;
@@ -22,12 +24,19 @@ function hashStr(s: string): number {
   return h;
 }
 
-/** Deterministic scatter keyed on log ID — stable under insert/delete. */
-function scatter(id: string) {
+/** Grid-snapped placement with per-butt jitter — no overlaps, still organic. */
+function gridPlace(idx: number, id: string) {
   const h = hashStr(id);
+  const col = idx % COLS;
+  const row = Math.floor(idx / COLS);
+  const cellW = 100 / COLS;
+  const cellH = 100 / ROWS;
+  // Jitter ±15% of cell size — keeps rotated butts clear of adjacent cells
+  const jx = ((h % 21) - 10) / 10 * cellW * 0.15;
+  const jy = (((h >>> 8) % 21) - 10) / 10 * cellH * 0.15;
   return {
-    left: 6 + (h % 80),
-    top: 14 + ((h >>> 8) % 64),
+    left: (col + 0.5) * cellW + jx,
+    top: (row + 0.5) * cellH + jy,
     rot: ((h >>> 16) % 50) - 25,
   };
 }
@@ -43,10 +52,10 @@ export function Ashtray({ logs, typeMap, burst, onUndo }: AshtrayProps) {
   const placed = useMemo<Placed[]>(() => {
     const visible = logs.slice(-MAX_VISIBLE);
     return visible
-      .map((log) => {
+      .map((log, idx) => {
         const type = typeMap.get(log.typeId);
         if (!type) return null;
-        const s = scatter(log.id);
+        const s = gridPlace(idx, log.id);
         return { log, type, left: s.left, top: s.top, rot: s.rot };
       })
       .filter(Boolean) as Placed[];
@@ -97,7 +106,7 @@ export function Ashtray({ logs, typeMap, burst, onUndo }: AshtrayProps) {
                   transform: `rotate(${p.rot}deg)`,
                 }}
               >
-                <ButtSprite type={p.type} pixel={3} />
+                <ButtSprite type={p.type} pixel={4} />
               </span>
             </button>
           );
