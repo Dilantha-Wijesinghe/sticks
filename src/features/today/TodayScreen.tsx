@@ -112,7 +112,6 @@ export function TodayScreen() {
           No cigarettes set up yet. Add one in the{" "}
           <span className="font-pixel uppercase text-ink">Cigs</span> tab to
           start logging.{" "}
-          <span className="anim-blink" aria-hidden>█</span>
         </div>
       ) : (
         <button

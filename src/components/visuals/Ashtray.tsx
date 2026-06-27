@@ -80,7 +80,6 @@ export function Ashtray({ logs, typeMap, burst, onUndo }: AshtrayProps) {
               <br />
               tap below to log a stick
             </p>
-            <span className="anim-blink font-pixel text-[11px] text-muted select-none" aria-hidden>█</span>
           </div>
         </div>
       ) : (
